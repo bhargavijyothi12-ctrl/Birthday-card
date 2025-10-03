@@ -1,0 +1,311 @@
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Birthday Wishes — Cute Animated Card</title>
+  <style>
+    /* Reset & base */
+    *{box-sizing:border-box}body,html{height:100%;margin:0;font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#333}
+    :root{--bg:#FFF7FB;--accent:#FF6B9A;--soft:#FFEAF0;--card:#fff;--muted:#8b8b8b}.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFF7FB 0%, #F0FDFF 100%);padding:28px}
+.card{width:940px;max-width:96%;background:var(--card);border-radius:20px;box-shadow:0 16px 40px rgba(21,21,50,0.08);overflow:hidden;position:relative}
+
+/* Top controls */
+.toolbar{display:flex;gap:12px;padding:18px;align-items:center}
+.toolbar input, .toolbar textarea{padding:8px 12px;border-radius:10px;border:1px solid #eee;outline:none;font-size:14px}
+.toolbar button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+
+/* Scene */
+.scene{display:grid;grid-template-columns:1fr 420px;gap:0;align-items:stretch}
+@media (max-width:980px){.scene{grid-template-columns:1fr;}}
+
+.stage{padding:32px;position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF 0%, #FFFAFF 100%)}
+.right{background:linear-gradient(180deg,#FFFBFF 0%, #FFF0F7 100%);padding:28px}
+
+/* Decorations */
+.balloon{position:absolute;right:20px;top:20px;width:56px;height:80px;transform-origin:center bottom;animation:float 6s ease-in-out infinite}
+.balloon:nth-child(2){left:20px;top:40px;animation-delay:1s}
+.balloon svg{width:100%;height:100%}
+@keyframes float{0%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}100%{transform:translateY(0) rotate(-3deg)}}
+
+.hearts{position:absolute;left:50%;top:10%;transform:translateX(-50%);pointer-events:none}
+.heart{width:22px;height:22px;margin:6px;display:inline-block;animation:pop 2.2s ease-in-out infinite}
+.heart:nth-child(2){animation-delay:.35s}
+.heart:nth-child(3){animation-delay:.7s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}30%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:0}}
+
+/* Floor */
+.floor{position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(180deg,#fff 0,#F7F0F5 100%);display:flex;align-items:center;justify-content:center}
+
+/* Cake */
+.cake-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.cake{width:260px;height:180px;position:relative}
+.cake .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px}
+.cake .bottom{width:220px;height:90px;background:#FFD1E3;bottom:0;z-index:1}
+.cake .middle{width:200px;height:70px;background:#FFF2F7;bottom:36px;z-index:2}
+.cake .top{width:160px;height:50px;background:#FFECF5;bottom:78px;z-index:3}
+.icing{position:absolute;left:50%;transform:translateX(-50%);width:260px;height:36px;bottom:86px;border-radius:20px;background:linear-gradient(90deg,#FF6B9A,#FFD1E3)}
+
+/* Candle */
+.candle{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:20px;height:64px;display:flex;align-items:flex-start;flex-direction:column;cursor:pointer}
+.wick{width:4px;height:10px;background:#222;margin:0 auto;border-radius:2px}
+.flame{width:20px;height:28px;margin:0 auto;margin-bottom:6px;transform-origin:center bottom;transition:transform .25s ease,opacity .25s ease}
+.flame svg{display:block}
+
+/* cats */
+.cats{display:flex;gap:12px;align-items:flex-end;justify-content:center}
+.cat{width:110px;height:110px;display:block;transform-origin:center bottom;animation:bounce 3s ease-in-out infinite}
+.cat.right{transform:scaleX(-1);animation-delay:.2s}
+@keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+/* Right panel */
+.right h2{margin:0 0 12px;font-size:20px}
+.right p{margin:0 0 18px;color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* Next page (message) */
+.message-page{position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0,#FFF6FB 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;transform:translateY(100%);transition:transform .9s cubic-bezier(.2,.9,.2,1);}
+.message-page.show{transform:translateY(0)}
+.message-card{background:linear-gradient(180deg,#fff 0,#FFF7FA 100%);padding:28px;border-radius:18px;box-shadow:0 12px 30px rgba(21,21,50,.06);text-align:center;max-width:720px}
+.message-card h1{margin:0;font-size:36px;color:var(--accent)}
+.message-card p{margin:12px 0 0;font-size:18px}
+
+/* Confetti */
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti .piece{width:10px;height:16px;position:absolute;animation:fall 2s linear forwards;opacity:0}
+@keyframes fall{0%{transform:translateY(-20vh) rotate(0);opacity:1}100%{transform:translateY(120vh) rotate(720deg);opacity:1}}
+
+/* Button */
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;border:none;background:var(--accent);color:white;cursor:pointer}
+
+footer{padding:10px 18px;color:var(--muted);font-size:13px;text-align:center}
+
+  </style>
+</head>
+<body contenteditable="false">
+  <div class="wrap">
+    <div class="card"><!-- Top toolbar for personalization -->
+  <div class="toolbar">
+    <input id="name" placeholder="Boyfriend's name (default: Love)" value="Love">
+    <input id="customMsg" placeholder="Short personal wish (optional)" value="You make my every day brighter ❤️">
+    <button id="startBtn">Load Card</button>
+    <div style="flex:1"></div>
+    <button id="shareBtn" class="btn" style="background:#6EB5FF">Download HTML</button>
+  </div>
+
+  <div class="scene">
+    <!-- Left: Animated stage -->
+    <div class="stage" id="stage">
+
+      <div class="hearts" aria-hidden="">
+        <div class="heart">❤️</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+      </div>
+
+      <div style="position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:12px">
+        <div class="cake-wrap">
+          <div class="cake" id="cake">
+            <div class="icing"></div>
+            <div class="layer bottom"></div>
+            <div class="layer middle"></div>
+            <div class="layer top"></div>
+
+            <!-- Candle (click to blow) -->
+            <div class="candle" id="candle" title="Click to blow the candle">
+              <div class="flame" id="flame" style="transform: scale(1); transition: transform 0.4s, opacity 0.6s; opacity: 1;">
+                <!-- simple flame svg -->
+                <svg viewBox="0 0 24 40" width="20" height="28" xmlns="http://www.w3.org/2000/svg">
+                  <g>
+                    <path d="M12 0C10 5 6 8 6 12c0 4.4 3.6 8 6 12 2.4-4 6-7.6 6-12 0-4-4-7-6-12z" fill="#FFB74D"></path>
+                    <path d="M12 6c-1.2 2.6-3 4-3 6 0 2.2 1.8 4.2 3 6 1.2-1.8 3-3.8 3-6 0-2-1.8-3.4-3-6z" fill="#FF7043"></path>
+                  </g>
+                </svg>
+              </div>
+              <div class="wick"></div>
+            </div>
+
+          <div style="position: absolute; left: 50%; top: 78px; transform: translateX(-50%) translateY(-26px); width: 6px; height: 6px; border-radius: 50%; background: rgba(120, 120, 120, 0.12); filter: blur(6px); opacity: 0;"></div></div>
+
+          <div class="cats">
+            <!-- cute cat SVGs -->
+            <svg class="cat left" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <ellipse cx="60" cy="68" rx="48" ry="30" fill="#FFF" stroke="#D1C5D9" stroke-width="2"></ellipse>
+                <circle cx="46" cy="42" r="18" fill="#FFF" stroke="#D1C5D9" stroke-width="2"></circle>
+                <circle cx="74" cy="42" r="18" fill="#FFF" stroke="#D1C5D9" stroke-width="2"></circle>
+                <circle cx="46" cy="42" r="5" fill="#333"></circle>
+                <circle cx="74" cy="42" r="5" fill="#333"></circle>
+                <path d="M54 54c3 6 12 6 16 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"></path>
+                <polygon points="30,26 40,18 42,28" fill="#FFD1E3"></polygon>
+                <polygon points="90,26 80,18 78,28" fill="#FFD1E3"></polygon>
+              </g>
+            </svg>
+
+            <svg class="cat right" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <ellipse cx="60" cy="68" rx="48" ry="30" fill="#FFF" stroke="#CDE9FF" stroke-width="2"></ellipse>
+                <circle cx="46" cy="42" r="18" fill="#FFF" stroke="#CDE9FF" stroke-width="2"></circle>
+                <circle cx="74" cy="42" r="18" fill="#FFF" stroke="#CDE9FF" stroke-width="2"></circle>
+                <circle cx="46" cy="42" r="5" fill="#333"></circle>
+                <circle cx="74" cy="42" r="5" fill="#333"></circle>
+                <path d="M54 54c3 6 12 6 16 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"></path>
+                <polygon points="30,26 40,18 42,28" fill="#CDE9FF"></polygon>
+                <polygon points="90,26 80,18 78,28" fill="#CDE9FF"></polygon>
+              </g>
+            </svg>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="floor"></div>
+
+      <!-- floating balloons left/right -->
+      <div class="balloon" style="left:18px;top:18px;animation-duration:7s">
+        <svg viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="34" rx="26" ry="30" fill="#FF8AB2"></ellipse>
+          <path d="M32 64v24" stroke="#E16B96" stroke-width="2"></path>
+        </svg>
+      </div>
+
+      <div class="balloon" style="right:18px;top:40px;animation-duration:6s">
+        <svg viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="34" rx="26" ry="30" fill="#6EB5FF"></ellipse>
+          <path d="M32 64v24" stroke="#3E92D1" stroke-width="2"></path>
+        </svg>
+      </div>
+
+      <!-- confetti container -->
+      <div class="confetti" id="confetti"></div>
+
+      <!-- Next message page overlay -->
+      <div class="message-page" id="msgPage" aria-hidden="true">
+        <div class="message-card">
+          <h1 id="msgTitle">Happy Birthday, Love!</h1>
+          <p id="msgText">You make my every day brighter ❤️</p>
+          <div style="margin-top:18px"><button id="backBtn" class="btn">Back to cake</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right panel: instructions and controls -->
+    <div class="right">
+      <h2>How to use</h2>
+      <p>Type a name and short message in the top fields. Click <strong>Load Card</strong> to apply. When ready, click the candle to blow it out — the card will flip to a cute animated message page.</p>
+      <div class="controls">
+        <button id="blowBtn" class="btn">Blow Candle (or click candle)</button>
+        <button id="autoConfetti" class="btn" style="background:#FFCF66">Surprise Confetti</button>
+        <button id="resetBtn" class="btn" style="background:#ddd;color:#333">Reset</button>
+      </div>
+      <p class="hint">Tip: personalize the message, then click the candle when you're ready. You can download the HTML to share.</p>
+
+      <div style="margin-top:18px;display:flex;gap:10px;flex-direction:column">
+        <label style="font-size:13px;color:var(--muted)">Preview name</label>
+        <div id="previewName" style="font-weight:700;font-size:18px;color:var(--accent)">Love</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Made with ❤️ — click the candle to blow the wish!</footer>
+
+</div>
+
+  </div>  <script>
+    // Elements
+    const nameInput = document.getElementById('name');
+    const msgInput = document.getElementById('customMsg');
+    const startBtn = document.getElementById('startBtn');
+    const previewName = document.getElementById('previewName');
+    const candle = document.getElementById('candle');
+    const flame = document.getElementById('flame');
+    const msgPage = document.getElementById('msgPage');
+    const msgTitle = document.getElementById('msgTitle');
+    const msgText = document.getElementById('msgText');
+    const blowBtn = document.getElementById('blowBtn');
+    const backBtn = document.getElementById('backBtn');
+    const confettiRoot = document.getElementById('confetti');
+    const shareBtn = document.getElementById('shareBtn');
+    const autoConfetti = document.getElementById('autoConfetti');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Load card -> apply preview
+    startBtn.addEventListener('click', ()=>{
+      previewName.textContent = nameInput.value || 'Love';
+      msgTitle.textContent = `Happy Birthday, ${nameInput.value || 'Love'}!`;
+      msgText.textContent = msgInput.value || 'You are my sunshine. May your day be filled with laughter and cake!';
+      // tiny flourish
+      flame.style.transform = 'scale(1)';
+    });
+
+    // blow logic
+    function blowSequence(){
+      if (msgPage.classList.contains('show')) return; // already done
+      // extinguish flame animation
+      flame.style.transition = 'transform .4s ease, opacity .6s ease';
+      flame.style.transform = 'scale(0.1) translateY(-6px)';
+      flame.style.opacity = '0';
+
+      // tiny smoke
+      const smoke = document.createElement('div');
+      smoke.style.position='absolute'; smoke.style.left='50%'; smoke.style.top='78px';
+      smoke.style.transform='translateX(-50%)'; smoke.style.width='6px'; smoke.style.height='6px';
+      smoke.style.borderRadius='50%'; smoke.style.background='rgba(120,120,120,0.12)'; smoke.style.filter='blur(6px)';
+      document.getElementById('cake').appendChild(smoke);
+      setTimeout(()=>{ smoke.style.transform='translateX(-50%) translateY(-26px)'; smoke.style.opacity='0';},80);
+
+      // small delay then show message page
+      setTimeout(()=>{
+        runConfetti(40);
+        msgPage.classList.add('show');
+      },520);
+    }
+
+    candle.addEventListener('click', blowSequence);
+    blowBtn.addEventListener('click', blowSequence);
+
+    // back button
+    backBtn.addEventListener('click', ()=>{
+      msgPage.classList.remove('show');
+      // relight
+      flame.style.opacity = '1'; flame.style.transform='scale(1)';
+      confettiRoot.innerHTML = '';
+    });
+
+    // confetti generator
+    function runConfetti(count=30){
+      confettiRoot.innerHTML = '';
+      const colors = ['#FF6B9A','#FFD166','#6EB5FF','#B7FFCE','#D6B3FF'];
+      for(let i=0;i<count;i++){
+        const el=document.createElement('div'); el.className='piece';
+        el.style.left = Math.random()*100 + '%';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.top = (Math.random()*-20) + 'vh';
+        el.style.animationDelay = (Math.random()*0.6) + 's';
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        confettiRoot.appendChild(el);
+      }
+    }
+
+    autoConfetti.addEventListener('click', ()=>runConfetti(80));
+    resetBtn.addEventListener('click', ()=>{
+      flame.style.opacity='1'; flame.style.transform='scale(1)'; msgPage.classList.remove('show'); confettiRoot.innerHTML='';
+    });
+
+    // Download HTML
+    shareBtn.addEventListener('click', ()=>{
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = 'birthday-card.html'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    });
+
+    // keyboard shortcut: press space near candle to blow
+    document.addEventListener('keydown', (e)=>{ if(e.code==='Space'){ e.preventDefault(); blowSequence(); } });
+
+    // Auto-initialize preview
+    startBtn.click();
+  </script>
+</body></html>
